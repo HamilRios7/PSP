@@ -1,39 +1,50 @@
-public class HiloSumasRestas implements Runnable{
+public class HiloParImpar implements Runnable{
 
-    private static int tipo;
+    private  int tipo;
 
 
-    private String operacion;
-    private int numveces;
-    public HiloSumasRestas( int numveces ,  String operacion){
-        this.numveces=numveces;
-        this.operacion=operacion;
+
+    public HiloParImpar( int tipo){
+        this.tipo=tipo;
+        
     }
 
-    public int incrementar(int numveces){
+    public  void generarMayor100Impares(){
 
-        numero=numero+numveces;
-         
-         System.out.println("Ha incrementado hasta "+numero);
+        for(int i=101; i<=200 ;i++){
+            if(i%2!=0){
+                System.out.println("Generando numero impar :"+ i);
+                try{
+                Thread.sleep(1000);
+                }catch(InterruptedException ie){}
+               
+            }
+        }
             
-        return numero;
+       
     }
 
-    public int decrementar(int numveces){
-        numero=numero-numveces; 
-         System.out.println("Ha decrementado hasta "+numero ); 
-        return numero;
-
-
+    public  void generarMenores100Pares(){
+        for(int i=0; i<=100 ;i++){
+            if(i%2==0){
+                System.out.println("Generando numero par :"+ i);
+                try{
+                Thread.sleep(1000);
+                }catch(InterruptedException ie){}
+               
+            }
+        }
     }
 
     public void run(){
-        if(operacion.equalsIgnoreCase("+")){
-            incrementar(numveces);
+        if(tipo==2){
             
+            generarMayor100Impares();
           
-        }else if(operacion.equalsIgnoreCase("-")){
-            decrementar(numveces);
+        }
+        if(tipo==1)
+        {
+            generarMenores100Pares();
         }
         
     }
